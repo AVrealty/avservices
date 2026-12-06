@@ -38,9 +38,11 @@ yarn-error.log*
 Thumbs.db
 *.pem
 
-# Documentation (keep README files at every level)
-*.[mM][dD]
-*.[mM][dD][xX]
-*.[mM][aA][rR][kK][dD][oO][wW][nN]
-![rR][eE][aA][dD][mM][eE]
-![rR][eE][aA][dD][mM][eE].*
+# Root documentation
+/AI_DEVELOPMENT_RULES.md
+/DATABASE_SCHEMA.md
+/LEGAL_CONTENT_REVIEW.md
+/PERFORMANCE_IMPROVEMENT_PLAN.md
+
+# Local planning documents (including README)
+/zplanning docs/
