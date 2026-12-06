@@ -1,0 +1,7 @@
+{
+  "watch": ["src", ".env"],
+  "ext": "ts,json,env",
+  "exec": "node --import tsx src/server.ts",
+  "signal": "SIGTERM",
+  "delay": 300
+}

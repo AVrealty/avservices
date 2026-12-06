@@ -1,0 +1,5 @@
+ALTER TABLE "auth_identities" ADD COLUMN "must_change_password" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "auth_identities" ADD COLUMN "temporary_password_expires_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "auth_sessions" ADD COLUMN "password_change_only" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+CREATE INDEX "users_role_created_id_idx" ON "users" USING btree ("role","created_at","id");--> statement-breakpoint
+ALTER TABLE "auth_identities" ADD CONSTRAINT "identities_temporary_password_shape" CHECK (("auth_identities"."must_change_password" = false AND "auth_identities"."temporary_password_expires_at" IS NULL) OR ("auth_identities"."provider" = 'password' AND "auth_identities"."must_change_password" = true AND "auth_identities"."temporary_password_expires_at" IS NOT NULL));

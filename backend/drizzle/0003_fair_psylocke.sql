@@ -1,0 +1,7 @@
+ALTER TABLE "service_requests" DROP CONSTRAINT "requests_text_shape";--> statement-breakpoint
+ALTER TABLE "service_request_items" DROP CONSTRAINT "request_items_shape";--> statement-breakpoint
+ALTER TABLE "service_request_items" ALTER COLUMN "client_item_key" SET DEFAULT gen_random_uuid();--> statement-breakpoint
+ALTER TABLE "service_request_items" ALTER COLUMN "description" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "service_requests" ADD COLUMN "description" text;--> statement-breakpoint
+ALTER TABLE "service_requests" ADD CONSTRAINT "requests_text_shape" CHECK (length(btrim("service_requests"."street_address")) > 0 and length(btrim("service_requests"."city")) > 0 and ("service_requests"."description" is null or (length(btrim("service_requests"."description")) > 0 and length("service_requests"."description") <= 2000)) and ("service_requests"."notes" is null or length("service_requests"."notes") <= 2000));--> statement-breakpoint
+ALTER TABLE "service_request_items" ADD CONSTRAINT "request_items_shape" CHECK ("service_request_items"."position" >= 0 and ("service_request_items"."description" is null or (length(btrim("service_request_items"."description")) > 0 and length("service_request_items"."description") <= 2000)));

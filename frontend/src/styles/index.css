@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fonts/outfit-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Outfit", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Outfit", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --color-navy: #0c1626;
+  --color-navy-soft: #20334d;
+  --color-brand: #c92636;
+  --color-brand-dark: #aa1b29;
+  --color-muted: #596474;
+  --color-line: #dee2e5;
+  --color-paper: #f6f5f2;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth scroll-pt-28;
+  }
+  body {
+    @apply m-0 bg-white font-sans text-base text-navy antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-semibold tracking-tight text-balance;
+  }
+  p {
+    @apply text-muted leading-relaxed;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+  button,
+  summary {
+    @apply cursor-pointer;
+  }
+  svg {
+    @apply shrink-0;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-sky-700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

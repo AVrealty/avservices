@@ -1,0 +1,10 @@
+ALTER TABLE "service_appointments" DROP CONSTRAINT "appointments_shape";--> statement-breakpoint
+DROP INDEX "appointments_assignment_status_start_idx";--> statement-breakpoint
+DROP INDEX "appointments_status_start_idx";--> statement-breakpoint
+ALTER TABLE "service_appointments" ALTER COLUMN "starts_at" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "service_appointments" ALTER COLUMN "ends_at" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "service_appointments" ALTER COLUMN "timezone" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "service_appointments" ADD COLUMN "inspection_date" date;--> statement-breakpoint
+CREATE INDEX "appointments_assignment_status_date_idx" ON "service_appointments" USING btree ("assignment_id","status",coalesce("inspection_date", ("starts_at" at time zone "timezone")::date));--> statement-breakpoint
+CREATE INDEX "appointments_status_date_idx" ON "service_appointments" USING btree ("status",coalesce("inspection_date", ("starts_at" at time zone "timezone")::date),"id");--> statement-breakpoint
+ALTER TABLE "service_appointments" ADD CONSTRAINT "appointments_shape" CHECK ("service_appointments"."version" > 0 and (("service_appointments"."inspection_date" is not null and "service_appointments"."starts_at" is null and "service_appointments"."ends_at" is null and "service_appointments"."timezone" is null) or ("service_appointments"."inspection_date" is null and "service_appointments"."starts_at" is not null and "service_appointments"."ends_at" is not null and "service_appointments"."timezone" is not null and "service_appointments"."ends_at" > "service_appointments"."starts_at" and length(btrim("service_appointments"."timezone")) > 0)) and (("service_appointments"."status" = 'scheduled' and "service_appointments"."cancelled_at" is null) or ("service_appointments"."status" = 'cancelled' and "service_appointments"."cancelled_at" is not null)));
